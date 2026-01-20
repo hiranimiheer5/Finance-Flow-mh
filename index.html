@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Finance Flow</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+              body: ['Inter', 'sans-serif'],
+            },
+            colors: {
+              accent: 'hsl(var(--color-accent))',
+              'accent-foreground': 'hsl(var(--color-accent-foreground))',
+              background: 'hsl(var(--color-background))',
+              foreground: 'hsl(var(--color-foreground))',
+              card: 'hsl(var(--color-card))',
+              'card-foreground': 'hsl(var(--color-card-foreground))',
+              'muted': 'hsl(var(--color-muted))',
+              'muted-foreground': 'hsl(var(--color-muted-foreground))',
+              border: 'hsl(var(--color-border))',
+              ring: 'hsl(var(--color-accent))',
+            },
+            animation: {
+                'blob': 'blob 7s infinite',
+                'fade-in': 'fadeIn 0.5s ease-out',
+                'slide-up': 'slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1)',
+            },
+            keyframes: {
+                blob: {
+                    '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                    '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                    '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                    '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                },
+                fadeIn: {
+                    '0%': { opacity: '0' },
+                    '100%': { opacity: '1' },
+                },
+                slideUp: {
+                    '0%': { transform: 'translateY(20px)', opacity: '0' },
+                    '100%': { transform: 'translateY(0)', opacity: '1' },
+                }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      :root {
+        /* Modern Clean Light Mode */
+        --color-background: 210 40% 98%; 
+        --color-foreground: 222 47% 11%;
+        --color-card: 0 0% 100%;
+        --color-card-foreground: 222 47% 11%;
+        --color-muted: 210 40% 96.1%;
+        --color-muted-foreground: 215.4 16.3% 46.9%;
+        --color-border: 214.3 31.8% 91.4%;
+        
+        --color-accent: 18.5 100% 47.1%;
+        --color-accent-foreground: 0 0% 100%;
+      }
+      .dark {
+        /* Deep Rich Dark Mode */
+        --color-background: 222 47% 4%; /* Very dark blue/black */
+        --color-foreground: 210 40% 98%;
+        --color-card: 222 47% 6%; /* Slightly lighter than bg */
+        --color-card-foreground: 210 40% 98%;
+        --color-muted: 217.2 32.6% 17.5%;
+        --color-muted-foreground: 215 20.2% 65.1%;
+        --color-border: 217.2 32.6% 17.5%;
+        
+        --color-accent: 18.5 100% 47.1%;
+        --color-accent-foreground: 0 0% 100%;
+      }
+      body {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        overflow-x: hidden;
+      }
+      
+      /* Glassmorphism Utilities */
+      .glass {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+      }
+      .dark .glass {
+        background: rgba(17, 24, 39, 0.6);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .glass-card {
+        background: hsl(var(--color-card) / 0.7);
+        backdrop-filter: blur(12px);
+        border: 1px solid hsl(var(--color-border) / 0.5);
+      }
+      
+      /* Hide scrollbar */
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.1.1/",
+    "react": "https://aistudiocdn.com/react@^19.1.1",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.1.1/",
+    "recharts": "https://aistudiocdn.com/recharts@^3.1.2",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.542.0",
+    "framer-motion": "https://aistudiocdn.com/framer-motion@^12.23.12",
+    "react-router-dom": "https://aistudiocdn.com/react-router-dom@^7.8.2",
+    "firebase/app": "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js",
+    "firebase/auth": "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js",
+    "firebase/firestore": "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js",
+    "firebase/": "https://aistudiocdn.com/firebase@^12.2.1/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-background text-foreground antialiased selection:bg-accent selection:text-white">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
